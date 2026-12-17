@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Intervalos Musicais</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000015;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .resultado {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .item {
+            background: #f0f3f8;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .intervalo {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .nota {
+            font-size: 26px;
+            font-weight: bold;
+            color: #2563eb;
+            margin-top: 8px;
+        }
+
+        .fundamental {
+            background: #dcfce7;
+        }
+
+        .fundamental .nota {
+            color: #15803d;
+        }
+
+        @media (max-width: 400px) {
+            .resultado {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Intervalos Musicais</h2>
+
+    <label for="notaInicial">Escolha a nota fundamental:</label>
+
+    <select id="notaInicial">
+        <option value="0">C</option>
+        <option value="1">C#</option>
+        <option value="2">D</option>
+        <option value="3">D#</option>
+        <option value="4">E</option>
+        <option value="5">F</option>
+        <option value="6">F#</option>
+        <option value="7">G</option>
+        <option value="8">G#</option>
+        <option value="9">A</option>
+        <option value="10">A#</option>
+        <option value="11">B</option>
+    </select>
+
+    <div class="resultado" id="resultado"></div>
+
+</div>
+
+<script>
+
+    const notas = [
+        'C', 'C#', 'D', 'D#', 'E', 'F',
+        'F#', 'G', 'G#', 'A', 'A#', 'B'
+    ];
+
+    const intervalo = [
+        '1', '2m', '2M', '3m', '3M', '4J',
+        '5m', '5M', '6m', '6M', '7m', '7M'
+    ];
+
+    const select = document.getElementById('notaInicial');
+
+    const resultado = document.getElementById('resultado');
+
+    function calcularIntervalos() {
+
+        // Obtém a posição da nota escolhida
+        const posicaoInicial = Number(select.value);
+
+        // Limpa os resultados anteriores
+        resultado.innerHTML = '';
+
+        // Percorre todos os intervalos
+        for (let i = 0; i < intervalo.length; i++) {
+
+            // Calcula a posição da nota
+            const posicaoNota = (posicaoInicial + i) % 12;
+
+            // Obtém a nota correspondente
+            const nota = notas[posicaoNota];
+
+            // Cria o elemento HTML
+            const item = document.createElement('div');
+
+            item.className = 'item';
+
+            // Destaca a nota fundamental
+            if (i === 0) {
+                item.classList.add('fundamental');
+            }
+
+            item.innerHTML = `
+                <div class="intervalo">
+                    ${intervalo[i]}
+                </div>
+
+                <div class="nota">
+                    ${nota}
+                </div>
+            `;
+
+            resultado.appendChild(item);
+        }
+    }
+
+    // Atualiza quando selecionar outra nota
+    select.addEventListener('change', calcularIntervalos);
+
+    // Executa ao abrir a página
+    calcularIntervalos();
+
+</script>
+
+</body>
+</html>
